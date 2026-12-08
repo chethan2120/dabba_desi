@@ -11,7 +11,7 @@ export function Services() {
         <Reveal>
           <p className="text-sm font-semibold tracking-[0.18em] text-tomato uppercase">Our food & services</p>
           <h2 className="mt-3 max-w-3xl font-display text-4xl leading-[1.05] font-extrabold md:text-6xl">
-            What's Cooking at Namma Dabba?
+            What's Cooking at Dabba Desi?
           </h2>
         </Reveal>
 

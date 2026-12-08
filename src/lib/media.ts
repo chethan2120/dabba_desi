@@ -11,22 +11,22 @@ export const FALLBACK_IMAGE = asset("/images/food/AAD00844.jpg");
 
 export const heroImage: FoodShot = {
   src: asset("/images/food/AAD00844.jpg"),
-  alt: "Namma Dabba tiffin with dal, jeera rice, layered paratha, papad, pickle and salad",
+  alt: "Dabba Desi tiffin with dal, jeera rice, layered paratha, papad, pickle and salad",
 };
 
 export const heroStackImage: FoodShot = {
   src: asset("/images/food/AAD00810.jpg"),
-  alt: "Namma Dabba tiffin with dal, jeera rice, fried dumplings, papad and salad",
+  alt: "Dabba Desi tiffin with dal, jeera rice, fried dumplings, papad and salad",
 };
 
 export const aboutImage: FoodShot = {
   src: asset("/images/food/AAD00820.jpg"),
-  alt: "Namma Dabba tiffin with puris, pea rice, dal, sabzi, raita and salad",
+  alt: "Dabba Desi tiffin with puris, pea rice, dal, sabzi, raita and salad",
 };
 
 export const occasionImage: FoodShot = {
   src: asset("/images/food/AAD00864.jpg"),
-  alt: "A table of Namma Dabba tiffin boxes prepared for a larger gathering",
+  alt: "A table of Dabba Desi tiffin boxes prepared for a larger gathering",
 };
 
 export type ServiceCard = {
@@ -43,7 +43,7 @@ export const services: ServiceCard[] = [
     title: "Daily Tiffin",
     copy: "Everyday meals that bring a little taste of home to your busy routine.",
     image: asset("/images/food/AAD00805.jpg"),
-    alt: "Everyday Namma Dabba tiffin with roti, yellow dal and a small salad",
+    alt: "Everyday Dabba Desi tiffin with roti, yellow dal and a small salad",
     enquiry: "I'd like to enquire about daily tiffin.",
     tone: "red",
   },
@@ -51,7 +51,7 @@ export const services: ServiceCard[] = [
     title: "Lunch & Dinner",
     copy: "Enjoy comforting North Indian food whenever hunger calls.",
     image: asset("/images/food/AAD00828.jpg"),
-    alt: "Namma Dabba lunch tiffin with dal, curry, jeera rice, roti, papad and salad",
+    alt: "Dabba Desi lunch tiffin with dal, curry, jeera rice, roti, papad and salad",
     enquiry: "I'd like to enquire about lunch and dinner.",
     tone: "yellow",
   },
@@ -59,7 +59,7 @@ export const services: ServiceCard[] = [
     title: "Office Meals",
     copy: "Make office lunches more delicious with convenient meal options.",
     image: asset("/images/food/AAD00824.jpg"),
-    alt: "Namma Dabba office-style tiffin with paratha, dal, curd, rice, papad and salad",
+    alt: "Dabba Desi office-style tiffin with paratha, dal, curd, rice, papad and salad",
     enquiry: "I'd like to enquire about office meals.",
     tone: "red",
   },
@@ -67,7 +67,7 @@ export const services: ServiceCard[] = [
     title: "Bulk & Party Orders",
     copy: "Good food for celebrations, gatherings and special occasions.",
     image: asset("/images/food/AAD00857.jpg"),
-    alt: "Several Namma Dabba tiffin boxes arranged together for a group order",
+    alt: "Several Dabba Desi tiffin boxes arranged together for a group order",
     enquiry: "I'd like to enquire about a bulk or party order.",
     tone: "yellow",
   },
@@ -76,67 +76,67 @@ export const services: ServiceCard[] = [
 export const galleryImages: FoodShot[] = [
   {
     src: asset("/images/food/AAD00857.jpg"),
-    alt: "A spread of Namma Dabba tiffin boxes filled with home-style North Indian food",
+    alt: "A spread of Dabba Desi tiffin boxes filled with home-style North Indian food",
   },
   {
     src: asset("/images/food/AAD00861.jpg"),
-    alt: "Multiple Namma Dabba tiffins laid out for a shared meal",
+    alt: "Multiple Dabba Desi tiffins laid out for a shared meal",
   },
   {
     src: asset("/images/food/AAD00814.jpg"),
-    alt: "Namma Dabba tiffin with dal, dumplings, jeera rice, roti, papad and salad",
+    alt: "Dabba Desi tiffin with dal, dumplings, jeera rice, roti, papad and salad",
   },
   {
     src: asset("/images/food/AAD00836.jpg"),
-    alt: "Namma Dabba tiffin with dal, greens, jeera rice, pickle and salad",
+    alt: "Dabba Desi tiffin with dal, greens, jeera rice, pickle and salad",
   },
   {
     src: asset("/images/food/AAD00812.jpg"),
-    alt: "Namma Dabba tiffin with dal, dumplings, jeera rice, papad and salad",
+    alt: "Dabba Desi tiffin with dal, dumplings, jeera rice, papad and salad",
   },
   {
     src: asset("/images/food/AAD00816.jpg"),
-    alt: "Homemade North Indian tiffin from Namma Dabba",
+    alt: "Homemade North Indian tiffin from Dabba Desi",
   },
   {
     src: asset("/images/food/AAD00821.jpg"),
-    alt: "Homemade North Indian tiffin from Namma Dabba",
+    alt: "Homemade North Indian tiffin from Dabba Desi",
   },
   {
     src: asset("/images/food/AAD00827.jpg"),
-    alt: "Homemade North Indian tiffin from Namma Dabba",
+    alt: "Homemade North Indian tiffin from Dabba Desi",
   },
   {
     src: asset("/images/food/AAD00833.jpg"),
-    alt: "Close view of a Namma Dabba tiffin with roti, jeera rice, dal and paneer curry",
+    alt: "Close view of a Dabba Desi tiffin with roti, jeera rice, dal and paneer curry",
   },
   {
     src: asset("/images/food/AAD00840.jpg"),
-    alt: "Homemade North Indian tiffin from Namma Dabba",
+    alt: "Homemade North Indian tiffin from Dabba Desi",
   },
   {
     src: asset("/images/food/AAD00845.jpg"),
-    alt: "Homemade North Indian tiffin from Namma Dabba",
+    alt: "Homemade North Indian tiffin from Dabba Desi",
   },
   {
     src: asset("/images/food/AAD00848.jpg"),
-    alt: "Namma Dabba tiffin with paratha, dal, jeera rice, sabzi, curd and pickle",
+    alt: "Dabba Desi tiffin with paratha, dal, jeera rice, sabzi, curd and pickle",
   },
   {
     src: asset("/images/food/AAD00851.jpg"),
-    alt: "Homemade North Indian tiffin from Namma Dabba",
+    alt: "Homemade North Indian tiffin from Dabba Desi",
   },
   {
     src: asset("/images/food/AAD00858.jpg"),
-    alt: "Rows of packed Namma Dabba tiffins with roti, puri, rice and dal",
+    alt: "Rows of packed Dabba Desi tiffins with roti, puri, rice and dal",
   },
   {
     src: asset("/images/food/AAD00862.jpg"),
-    alt: "Namma Dabba tiffin boxes prepared together",
+    alt: "Dabba Desi tiffin boxes prepared together",
   },
   {
     src: asset("/images/food/AAD00865.jpg"),
-    alt: "Namma Dabba tiffin boxes prepared together",
+    alt: "Dabba Desi tiffin boxes prepared together",
   },
 ];
 

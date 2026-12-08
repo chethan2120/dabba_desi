@@ -21,17 +21,17 @@ export function About() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <p className="text-sm font-semibold tracking-[0.18em] text-tomato uppercase">About Namma Dabba</p>
+          <p className="text-sm font-semibold tracking-[0.18em] text-tomato uppercase">About Dabba Desi</p>
           <h2 className="mt-3 font-display text-4xl leading-[1.05] font-extrabold text-charcoal md:text-6xl">
             A Little Dabba. A Lot of Happiness.
           </h2>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-charcoal/80">
-            <p>At Namma Dabba, we believe every meal should bring the comfort of home.</p>
+            <p>At Dabba Desi, we believe every meal should bring the comfort of home.</p>
             <p>
               We aim to make everyday eating easier with delicious North Indian home-style food for busy professionals, students, families and workplaces.
             </p>
             <p>
-              Whether you're looking for an everyday meal or food for a special gathering, Namma Dabba brings good food closer to you.
+              Whether you're looking for an everyday meal or food for a special gathering, Dabba Desi brings good food closer to you.
             </p>
           </div>
           <p className="mt-6 inline-flex rounded-full bg-haldi px-4 py-2 font-semibold text-charcoal">

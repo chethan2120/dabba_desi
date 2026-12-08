@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="bg-charcoal text-cream">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:px-8 md:py-16 lg:grid-cols-[1.3fr_0.8fr_1fr]">
         <div>
-          <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Namma Dabba" className="h-16 w-auto" />
+          <img src={`${import.meta.env.BASE_URL}images/brand/dabba-desi-primary.png`} alt="Dabba Desi" width={863} height={564} className="h-24 w-auto object-contain sm:h-28" />
           <p className="mt-4 max-w-sm text-base leading-relaxed text-cream/80">
             Homemade North Indian tiffin and meals from HSR Layout, Bengaluru. Good food for everyday hunger and bigger gatherings.
           </p>
@@ -28,7 +28,7 @@ export function Footer() {
         <div>
           <h2 className="text-xl font-semibold text-haldi">Visit & order</h2>
           <address className="mt-4 space-y-2 text-cream/85 not-italic">
-            <p>Namma Dabba</p>
+            <p>Dabba Desi</p>
             <p>{LOCATION_LINE}</p>
             <p>{ADDRESS_LINE}</p>
             <p>
@@ -44,17 +44,21 @@ export function Footer() {
             className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-haldi px-5 font-extrabold text-charcoal"
           >
             <WhatsAppIcon />
-            WhatsApp Namma Dabba
+            WhatsApp Dabba Desi
           </a>
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-7xl pt-5 pb-24 pl-4 text-sm text-cream/60 md:pr-8 md:pb-20 md:pl-8">
-          © {new Date().getFullYear()} Namma Dabba. All rights reserved. Designed and Maintained by{" "}
-          <a href="https://webnxt.co/" target="_blank" rel="noopener noreferrer" className="font-semibold text-haldi hover:text-white">
-            WebNxt
-          </a>
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 pt-5 pb-24 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:px-8 md:pb-20">
+          <p className="text-sm text-cream/60">© {new Date().getFullYear()} All rights reserved.</p>
+          <p className="text-center text-lg font-extrabold text-cream">Dabba Desi</p>
+          <p className="text-right text-sm text-cream/60">
+            Designed and Maintained by{" "}
+            <a href="https://webnxt.co/" target="_blank" rel="noopener noreferrer" className="font-semibold text-haldi hover:text-white">
+              WebNxt
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

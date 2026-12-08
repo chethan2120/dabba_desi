@@ -131,7 +131,7 @@ export function LinkPreview({
                         height={height}
                         style={{ width, height }}
                         className="rounded-lg object-cover"
-                        alt="Preview of this Namma Dabba link"
+                        alt="Preview of this Dabba Desi link"
                         onError={() => setPreviewOk(false)}
                       />
                     ) : (

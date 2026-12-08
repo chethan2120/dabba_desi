@@ -74,7 +74,7 @@ export function Contact() {
         <div className="mt-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
             <div className="rounded-[2rem] bg-charcoal p-6 text-cream md:p-8">
-              <p className="font-logo text-3xl leading-none tracking-normal text-haldi">Namma Dabba</p>
+              <p className="text-3xl leading-none font-extrabold tracking-normal text-haldi">Dabba Desi</p>
               <p className="mt-2 text-cream/80">{LOCATION_LINE}</p>
               <p className="mt-4 text-lg">{ADDRESS_LINE}</p>
               <div className="mt-6 flex flex-col gap-3">
@@ -116,7 +116,7 @@ export function Contact() {
               </div>
               <div className="mt-6 overflow-hidden rounded-3xl border border-white/10">
                 <iframe
-                  title="Namma Dabba on Google Maps — 23rd Main, Sector 6, HSR Layout, Bengaluru"
+                  title="Dabba Desi on Google Maps — 23rd Main, Sector 6, HSR Layout, Bengaluru"
                   src={MAPS_EMBED}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -133,7 +133,7 @@ export function Contact() {
             <form onSubmit={submit} className="rounded-[2rem] bg-white p-6 shadow-sm md:p-8" noValidate>
               <h3 className="text-3xl font-extrabold">Send an enquiry</h3>
               <p className="mt-2 text-charcoal/70">
-                There is no form backend on this site. Submitting opens WhatsApp with your message so Namma Dabba can reply there. Nothing is saved on a server.
+                There is no form backend on this site. Submitting opens WhatsApp with your message so Dabba Desi can reply there. Nothing is saved on a server.
               </p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <label className="block text-sm font-semibold">

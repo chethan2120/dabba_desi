@@ -1,5 +1,5 @@
 export const WHATSAPP_TEXT =
-  "Hi Namma Dabba! I'd like to know more about your food and tiffin services.";
+  "Hi Dabba Desi! I'd like to know more about your food and tiffin services.";
 
 export function whatsAppUrl(extra?: string) {
   const text = extra ? `${WHATSAPP_TEXT}\n\n${extra}` : WHATSAPP_TEXT;
@@ -25,7 +25,7 @@ export const NAV_LINKS = [
 
 export const FOOTER_LINKS = [
   ...NAV_LINKS,
-  { href: "#why", label: "Why Namma Dabba" },
+  { href: "#why", label: "Why Dabba Desi" },
   { href: "#occasions", label: "Bulk orders" },
   { href: "#feedback", label: "Feedback" },
 ] as const;

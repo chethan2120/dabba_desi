@@ -62,7 +62,9 @@ export default function App() {
           aria-label="Order on WhatsApp"
           className="fixed right-4 bottom-4 z-50 inline-flex min-h-14 items-center gap-2 rounded-full bg-[#25D366] px-5 font-extrabold text-white shadow-[0_8px_24px_rgba(33,28,25,0.28)]"
         >
-          <WhatsAppIcon />
+          <span className="inline-flex rounded-full bg-white p-0.5">
+            <WhatsAppIcon className="h-5 w-5" />
+          </span>
           WhatsApp
         </a>
       ) : null}

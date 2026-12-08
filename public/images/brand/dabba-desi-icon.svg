@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Dabba Desi">
+  <title>Dabba Desi</title>
+  <g stroke="#211C19" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="78" y="28" width="44" height="18" rx="9" fill="#F0271D"/>
+    <path d="M36 50 h128 c8 0 14 8 12 18 H24 c-2-10 4-18 12-18z" fill="#F5C400"/>
+    <rect x="44" y="74" width="112" height="28" rx="10" fill="#FFE56A"/>
+    <rect x="44" y="108" width="112" height="28" rx="10" fill="#F5C400"/>
+    <rect x="32" y="142" width="136" height="36" rx="14" fill="#FFD84A"/>
+  </g>
+  <path d="M150 18 c12-18 32-16 36 4" fill="none" stroke="#F0271D" stroke-width="10" stroke-linecap="round"/>
+  <path d="M168 8 c8-12 22-8 24 6" fill="none" stroke="#F0271D" stroke-width="8" stroke-linecap="round"/>
+</svg>

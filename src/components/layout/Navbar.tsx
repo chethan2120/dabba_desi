@@ -46,7 +46,7 @@ export function Navbar() {
       <div className="border-b border-charcoal/10 bg-cream/90 backdrop-blur-md">
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 md:px-8">
           <a href="#home" className="flex shrink-0 items-center" onClick={close}>
-            <img src={`${import.meta.env.BASE_URL}images/logo.png`} alt="Namma Dabba" className="h-12 w-auto drop-shadow-[0_3px_0_rgba(33,28,25,0.12)] sm:h-14" />
+            <img src={`${import.meta.env.BASE_URL}images/brand/dabba-desi-primary.png`} alt="Dabba Desi" width={863} height={564} className="h-12 w-auto object-contain sm:h-14" />
           </a>
 
           <nav className="hidden min-w-0 items-center gap-3 xl:gap-5 lg:flex" aria-label="Primary">

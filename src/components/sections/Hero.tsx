@@ -6,7 +6,7 @@ import { FoodImage } from "@/components/ui/food-image";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
-const logoSrc = `${import.meta.env.BASE_URL}images/logo.png`;
+const logoSrc = `${import.meta.env.BASE_URL}images/brand/dabba-desi-primary.png`;
 
 const floaters = [
   { className: "left-[4%] top-24 h-3 w-3 bg-tomato", delay: 0 },
@@ -43,13 +43,13 @@ export function Hero({ playTypewriter }: { playTypewriter: boolean }) {
         <div className="flex min-w-0 flex-col items-start">
           <motion.img
             src={logoSrc}
-            alt="Namma Dabba"
-            width={912}
-            height={574}
-            initial={reduce ? false : { opacity: 0, scale: 0.92 }}
-            animate={show ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.92 }}
-            transition={{ type: "spring", stiffness: 220, damping: 20 }}
-            className="h-auto w-[min(100%,22rem)] object-contain drop-shadow-[0_10px_18px_rgba(33,28,25,0.12)] sm:w-[min(100%,26rem)] xl:w-[min(100%,28rem)]"
+            alt="Dabba Desi"
+            width={863}
+            height={564}
+            initial={reduce ? false : { opacity: 0, scale: 0.86, rotate: -6, y: 16 }}
+            animate={show ? { opacity: 1, scale: 1, rotate: 0, y: 0 } : { opacity: 0, scale: 0.86, rotate: -6, y: 16 }}
+            transition={{ type: "spring", stiffness: 220, damping: 16 }}
+            className="h-auto w-[min(100%,20rem)] object-contain drop-shadow-[0_12px_0_rgba(33,28,25,0.06)] sm:w-[min(100%,24rem)] xl:w-[min(100%,26rem)]"
           />
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 18 }}
@@ -65,7 +65,7 @@ export function Hero({ playTypewriter }: { playTypewriter: boolean }) {
               <span className="block">Happy Mood.</span>
             </h1>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-charcoal/80 md:text-lg">
-              Missing the taste of home? Bring delicious, comforting North Indian meals into your everyday routine with Namma Dabba.
+              Missing the taste of home? Bring delicious, comforting North Indian meals into your everyday routine with Dabba Desi.
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <a href="#food" className={cn(buttonVariants({ variant: "primary", size: "md" }))}>

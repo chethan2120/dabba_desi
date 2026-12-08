@@ -69,7 +69,7 @@ export function Gallery() {
             A dabba worth looking at.
           </h2>
           <p className="mt-4 max-w-2xl text-lg font-medium text-cream/75">
-            Real plates from the Namma Dabba kitchen. Hover a link to preview a box, or open any photo and film.
+            Real plates from the Dabba Desi kitchen. Hover a link to preview a box, or open any photo and film.
           </p>
           <p className="mt-4">
             <LinkPreview

@@ -28,7 +28,7 @@ export function Occasion() {
             Big Hunger? Big Gathering? We've Got Your Dabba!
           </h2>
           <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white/90 md:text-xl">
-            From everyday office lunches to family celebrations, Namma Dabba is here to make food one less thing to worry about.
+            From everyday office lunches to family celebrations, Dabba Desi is here to make food one less thing to worry about.
           </p>
           <a
             href={whatsAppUrl("I'd like to enquire about a bulk or party order.")}
