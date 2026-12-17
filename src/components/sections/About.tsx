@@ -35,7 +35,7 @@ export function About() {
             </p>
           </div>
           <p className="mt-6 inline-flex rounded-full bg-haldi px-4 py-2 font-semibold text-charcoal">
-            HSR Layout, Bengaluru
+            Church Street, Bengaluru
           </p>
         </Reveal>
       </div>

@@ -1,5 +1,14 @@
-import { FOOTER_LINKS, ADDRESS_LINE, LOCATION_LINE, PHONE_DISPLAY, PHONE_TEL, whatsAppUrl } from "@/lib/site";
-import { WhatsAppIcon } from "@/components/ui/icons";
+import {
+  ADDRESS_LINE,
+  EMAIL,
+  FOOTER_LINKS,
+  LOCATION_LINE,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  SOCIAL_LINKS,
+  whatsAppUrl,
+} from "@/lib/site";
+import { SocialIcon, WhatsAppIcon } from "@/components/ui/icons";
 
 export function Footer() {
   return (
@@ -8,8 +17,23 @@ export function Footer() {
         <div>
           <img src={`${import.meta.env.BASE_URL}images/brand/dabba-desi-primary.png`} alt="Dabba Desi" width={863} height={564} className="h-24 w-auto object-contain sm:h-28" />
           <p className="mt-4 max-w-sm text-base leading-relaxed text-cream/80">
-            Homemade North Indian tiffin and meals from HSR Layout, Bengaluru. Good food for everyday hunger and bigger gatherings.
+            Homemade North Indian tiffin and meals from Church Street, Bengaluru. Good food for everyday hunger and bigger gatherings.
           </p>
+          <ul className="mt-5 flex gap-3">
+            {SOCIAL_LINKS.filter((link) => link.url !== "").map((link) => (
+              <li key={link.id}>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Queen's Restaurant on ${link.label}`}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-cream hover:bg-haldi hover:text-charcoal"
+                >
+                  <SocialIcon name={link.id} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <nav aria-label="Footer">
@@ -34,6 +58,11 @@ export function Footer() {
             <p>
               <a href={PHONE_TEL} className="hover:text-haldi">
                 {PHONE_DISPLAY}
+              </a>
+            </p>
+            <p>
+              <a href={`mailto:${EMAIL}`} className="wrap-anywhere hover:text-haldi">
+                {EMAIL}
               </a>
             </p>
           </address>

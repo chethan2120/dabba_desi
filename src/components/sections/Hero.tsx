@@ -58,7 +58,7 @@ export function Hero({ playTypewriter }: { playTypewriter: boolean }) {
           >
             <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-charcoal shadow-sm">
               <span className="h-2.5 w-2.5 rounded-full bg-tomato" />
-              Homemade tiffin · HSR Layout
+              Homemade tiffin · Church Street
             </p>
             <h1 className="mt-3 max-w-xl text-[clamp(2.15rem,4vw,3.5rem)] leading-[1.05] font-extrabold text-charcoal">
               <span className="block">Good Food.</span>

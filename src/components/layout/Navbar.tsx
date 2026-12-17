@@ -104,7 +104,7 @@ export function Navbar() {
           <motion.nav
             id="mobile-nav"
             aria-label="Mobile"
-            className="border-b border-charcoal/10 bg-cream px-4 py-4 shadow-lg lg:hidden"
+            className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain border-b border-charcoal/10 bg-cream px-4 py-4 shadow-lg lg:hidden"
             initial={reduce ? false : { opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? undefined : { opacity: 0, y: -8 }}

@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { foodVideos, galleryImages } from "@/lib/media";
 import { whatsAppUrl } from "@/lib/site";
+import { useScrollLock } from "@/lib/use-scroll-lock";
 import { FoodImage } from "@/components/ui/food-image";
 import { LinkPreview } from "@/components/ui/link-preview";
 import { Reveal } from "@/components/motion/Reveal";
@@ -11,12 +12,41 @@ type ActiveMedia =
   | { kind: "video"; index: number }
   | null;
 
+/** Widest size of one video card plus its gap: sm:w-80 + mr-4. */
+const VIDEO_CARD_WIDTH = 336;
+
+/** How many times to repeat the videos so the moving strip never runs out on this screen. */
+function videoCopiesForScreen() {
+  return Math.ceil(window.innerWidth / (foodVideos.length * VIDEO_CARD_WIDTH)) + 1;
+}
+
 export function Gallery() {
   const [active, setActive] = useState<ActiveMedia>(null);
   const [videoFailed, setVideoFailed] = useState(false);
   const feature = galleryImages[0];
   const imageReel = [...galleryImages, ...galleryImages];
-  const videoReel = [...foodVideos, ...foodVideos];
+  const [videoCopies, setVideoCopies] = useState(videoCopiesForScreen);
+  const videoReel = Array.from({ length: videoCopies }, () => foodVideos).flat();
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const isOpen = active !== null;
+
+  useScrollLock(isOpen);
+
+  useEffect(() => {
+    const update = () => setVideoCopies(videoCopiesForScreen());
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  // Move keyboard focus into the viewer, then back to the opened item on close.
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement;
+    closeButton.current?.focus({ preventScroll: true });
+    return () => {
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     const videos = Array.from(document.querySelectorAll<HTMLVideoElement>("#gallery video"));
@@ -29,7 +59,7 @@ export function Gallery() {
     playAll();
     videos.forEach((video) => video.addEventListener("loadeddata", playAll));
     return () => videos.forEach((video) => video.removeEventListener("loadeddata", playAll));
-  }, []);
+  }, [videoCopies]);
 
   useEffect(() => {
     if (!active) return;
@@ -46,13 +76,8 @@ export function Gallery() {
         });
       }
     };
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previous;
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [active]);
 
   const openVideo = (index: number) => {
@@ -106,7 +131,7 @@ export function Gallery() {
         <h3 className="font-display text-3xl font-extrabold">Films from the kitchen</h3>
       </div>
       <div className="mt-5 overflow-hidden">
-        <div className="reel-track reel-left px-4">
+        <div className="reel-track reel-left px-4" style={{ "--loop-copies": videoCopies } as React.CSSProperties}>
           {videoReel.map((video, index) => (
             <button
               key={`${video.src}-${index}`}
@@ -142,6 +167,7 @@ export function Gallery() {
           aria-label={active.kind === "image" ? "Food photograph" : "Food video"}
         >
           <button
+            ref={closeButton}
             type="button"
             className="absolute top-4 right-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-charcoal"
             onClick={() => setActive(null)}

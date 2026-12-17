@@ -4,7 +4,7 @@ const notes = [
   {
     mark: "📍",
     title: "Delivery Area",
-    body: "Ram Nagar, Hill Road & surrounding areas of Nagpur. Contact us to check your pincode.",
+    body: "Church Street, MG Road, Brigade Road & surrounding areas of Bangalore. Contact us to check your pincode.",
   },
   {
     mark: "⏰",

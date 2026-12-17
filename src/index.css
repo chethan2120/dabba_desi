@@ -107,18 +107,20 @@
   animation: reel-left 60s linear infinite;
 }
 
+/* Each loop moves by exactly one copy of the content, so the restart is invisible. */
 @keyframes marquee {
   from {
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateX(calc(-100% / var(--loop-copies, 2)));
   }
 }
 
+/* The 2rem is the reel's own px-4 padding, which is not part of a copy. */
 @keyframes reel-right {
   from {
-    transform: translateX(-50%);
+    transform: translateX(calc((-100% + 2rem) / var(--loop-copies, 2)));
   }
   to {
     transform: translateX(0);
@@ -130,7 +132,7 @@
     transform: translateX(0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateX(calc((-100% + 2rem) / var(--loop-copies, 2)));
   }
 }
 

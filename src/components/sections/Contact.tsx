@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Phone } from "lucide-react";
 import {
   ADDRESS_LINE,
+  EMAIL,
   LOCATION_LINE,
   MAPS_EMBED,
   MAPS_LINK,
@@ -77,6 +78,11 @@ export function Contact() {
               <p className="text-3xl leading-none font-extrabold tracking-normal text-haldi">Dabba Desi</p>
               <p className="mt-2 text-cream/80">{LOCATION_LINE}</p>
               <p className="mt-4 text-lg">{ADDRESS_LINE}</p>
+              <p className="mt-2">
+                <a href={`mailto:${EMAIL}`} className="wrap-anywhere text-cream/80 hover:text-haldi">
+                  {EMAIL}
+                </a>
+              </p>
               <div className="mt-6 flex flex-col gap-3">
                 <a
                   href={whatsAppUrl()}
@@ -116,7 +122,7 @@ export function Contact() {
               </div>
               <div className="mt-6 overflow-hidden rounded-3xl border border-white/10">
                 <iframe
-                  title="Dabba Desi on Google Maps — 23rd Main, Sector 6, HSR Layout, Bengaluru"
+                  title={`Dabba Desi on Google Maps — ${ADDRESS_LINE}`}
                   src={MAPS_EMBED}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -175,7 +181,7 @@ export function Contact() {
                   <input
                     value={area}
                     onChange={(event) => setArea(event.target.value)}
-                    placeholder="HSR Layout, BTM, Koramangala..."
+                    placeholder="Church Street, MG Road, Brigade Road..."
                     className="mt-1 h-12 w-full rounded-2xl border border-charcoal/15 px-4 font-normal"
                   />
                 </label>

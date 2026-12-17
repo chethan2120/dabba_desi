@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useScrollLock } from "@/lib/use-scroll-lock";
 
 const logoSrc = `${import.meta.env.BASE_URL}images/brand/dabba-desi-primary.png`;
 
@@ -35,13 +36,7 @@ export function IntroAnimation({ onDone }: IntroAnimationProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reduce]);
 
-  useEffect(() => {
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, []);
+  useScrollLock(true);
 
   return (
     <motion.div

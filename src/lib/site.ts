@@ -3,16 +3,25 @@ export const WHATSAPP_TEXT =
 
 export function whatsAppUrl(extra?: string) {
   const text = extra ? `${WHATSAPP_TEXT}\n\n${extra}` : WHATSAPP_TEXT;
-  return `https://wa.me/918709206116?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/919980908399?text=${encodeURIComponent(text)}`;
 }
 
-export const PHONE_DISPLAY = "+91 8709206116";
-export const PHONE_TEL = "tel:+918709206116";
-export const ADDRESS_LINE = "23rd Main, Sector 6, HSR Layout, Bengaluru 560102";
-export const LOCATION_LINE = "HSR Layout, Bengaluru, Karnataka";
-export const MAPS_QUERY = "23rd Main, Sector 6, HSR Layout, Bengaluru 560102";
+export const PHONE_DISPLAY = "+91 9980908399";
+export const PHONE_TEL = "tel:+919980908399";
+export const EMAIL = "customerservice@queensrestaurant.com";
+export const ADDRESS_LINE = "Queens, 52, Church Street, Bangalore, KA 560001 IN";
+export const LOCATION_LINE = "Church Street, Bengaluru, Karnataka";
+export const MAPS_QUERY = ADDRESS_LINE;
 export const MAPS_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(MAPS_QUERY)}&z=16&output=embed`;
 export const MAPS_LINK = `https://maps.google.com/?q=${encodeURIComponent(MAPS_QUERY)}`;
+
+/** Queen's Restaurant social accounts. A link with an empty url is not shown. */
+export const SOCIAL_LINKS = [
+  { id: "instagram", label: "Instagram", url: "https://www.instagram.com/queens.since.1974/" },
+  { id: "facebook", label: "Facebook", url: "https://www.facebook.com/QUEENSREST1974" },
+  // No official X account was found. Paste its address here and the icon appears.
+  { id: "x", label: "X", url: "" },
+] as const;
 
 export const NAV_LINKS = [
   { href: "#home", label: "Home" },
