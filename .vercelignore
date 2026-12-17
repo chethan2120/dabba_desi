@@ -1,5 +1,6 @@
-Videos
-Pictures
+/Videos
+/Pictures
 node_modules
-dist
+/dist
+/dist.zip
 .vercel
