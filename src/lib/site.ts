@@ -27,6 +27,7 @@ export const NAV_LINKS = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
   { href: "#food", label: "Food" },
+  { href: "#menu", label: "Menu" },
   { href: "#plans", label: "Plans" },
   { href: "#gallery", label: "Gallery" },
   { href: "#contact", label: "Contact" },

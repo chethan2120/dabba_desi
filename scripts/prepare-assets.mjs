@@ -12,6 +12,9 @@ const publicDir = path.join(root, "public");
 const foodDir = path.join(publicDir, "images", "food");
 const posterDir = path.join(foodDir, "posters");
 const videoOutDir = path.join(publicDir, "videos");
+const menuDir = path.join(publicDir, "images", "menu");
+// Run one step only with --only=logo|images|videos|menu.
+const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice("--only=".length);
 const logoSrc = path.join(
   process.env.USERPROFILE ?? "",
   ".cursor",
@@ -54,6 +57,18 @@ const selectedVideos = [
   "00021-mts-to-mp4.mp4",
 ];
 
+// Kitchen photo for each Namma Dabba Box Menu item, chosen to show that dabba's contents.
+const menuImages = [
+  { source: "AAD00807.JPG", name: "light-meal" },
+  { source: "AAD00837.JPG", name: "dal-chawal-thali" },
+  { source: "AAD00815.JPG", name: "regular-thali" },
+  { source: "AAD00826.JPG", name: "paratha-thali" },
+  { source: "AAD00827.JPG", name: "paneer-ki-thali" },
+  { source: "AAD00849.JPG", name: "dal-makhani-paratha-thali" },
+  { source: "AAD00823.JPG", name: "special-thali" },
+];
+const menuWidths = [480, 960];
+
 const report = {
   picturesFound: [],
   videosFound: [],
@@ -61,6 +76,7 @@ const report = {
   imagesMissing: [],
   videos: [],
   logo: "pending",
+  menu: [],
 };
 
 function walk(dir) {
@@ -190,7 +206,27 @@ async function prepareVideos() {
   }
 }
 
+async function prepareMenuImages() {
+  for (const { source, name } of menuImages) {
+    const input = path.join(picturesDir, source);
+    if (!fs.existsSync(input)) {
+      report.menu.push({ file: name, status: "missing" });
+      continue;
+    }
+    for (const width of menuWidths) {
+      const dest = path.join(menuDir, `${name}-${width}.jpg`);
+      await sharp(input)
+        .rotate()
+        .resize(width, Math.round((width * 3) / 4), { fit: "cover" })
+        .jpeg({ quality: 80, mozjpeg: true })
+        .toFile(dest);
+      report.menu.push({ file: path.basename(dest), bytes: fs.statSync(dest).size });
+    }
+  }
+}
+
 fs.mkdirSync(foodDir, { recursive: true });
+fs.mkdirSync(menuDir, { recursive: true });
 fs.mkdirSync(posterDir, { recursive: true });
 fs.mkdirSync(videoOutDir, { recursive: true });
 fs.mkdirSync(path.join(publicDir, "images"), { recursive: true });
@@ -198,16 +234,18 @@ fs.mkdirSync(path.join(publicDir, "images"), { recursive: true });
 report.picturesFound = walk(picturesDir).map((file) => path.basename(file));
 report.videosFound = walk(videosDir).map((file) => path.basename(file));
 
-await prepareLogo();
-await prepareImages();
-await prepareVideos();
+if (!only || only === "logo") await prepareLogo();
+if (!only || only === "images") await prepareImages();
+if (!only || only === "videos") await prepareVideos();
+if (!only || only === "menu") await prepareMenuImages();
 
-fs.writeFileSync(path.join(root, "scripts", "asset-report.json"), JSON.stringify(report, null, 2));
+if (!only) fs.writeFileSync(path.join(root, "scripts", "asset-report.json"), JSON.stringify(report, null, 2));
 console.log(JSON.stringify({
   pictures: report.picturesFound.length,
   videos: report.videosFound.length,
   imagesCopied: report.imagesCopied.length,
   imagesMissing: report.imagesMissing,
   logo: report.logo,
-  videos: report.videos,
+  videoFiles: report.videos,
+  menu: report.menu,
 }, null, 2));

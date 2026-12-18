@@ -68,7 +68,7 @@ export function Hero({ playTypewriter }: { playTypewriter: boolean }) {
               Missing the taste of home? Bring delicious, comforting North Indian meals into your everyday routine with Dabba Desi.
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <a href="#food" className={cn(buttonVariants({ variant: "primary", size: "md" }))}>
+              <a href="#menu" className={cn(buttonVariants({ variant: "primary", size: "md" }))}>
                 Explore Our Menu
               </a>
               <a

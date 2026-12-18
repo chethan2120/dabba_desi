@@ -7,6 +7,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Marquee } from "@/components/sections/Marquee";
 import { About } from "@/components/sections/About";
 import { Services } from "@/components/sections/Services";
+import { Menu } from "@/components/sections/Menu";
 import { Why } from "@/components/sections/Why";
 import { Delivery } from "@/components/sections/Delivery";
 import { Plans } from "@/components/sections/Plans";
@@ -45,6 +46,7 @@ export default function App() {
         <Marquee />
         <About />
         <Services />
+        <Menu />
         <Why />
         <Delivery />
         <Plans />
