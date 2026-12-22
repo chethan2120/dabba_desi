@@ -9,13 +9,15 @@ import {
   whatsAppUrl,
 } from "@/lib/site";
 import { SocialIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { EmailText } from "@/components/ui/email-text";
+import { LOGO_SRC } from "@/lib/media";
 
 export function Footer() {
   return (
     <footer className="bg-charcoal text-cream">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:px-8 md:py-16 lg:grid-cols-[1.3fr_0.8fr_1fr]">
         <div>
-          <img src={`${import.meta.env.BASE_URL}images/brand/dabba-desi-primary.png`} alt="Dabba Desi" width={863} height={564} className="h-24 w-auto object-contain sm:h-28" />
+          <img src={LOGO_SRC} alt="Dabba Desi" width={863} height={564} className="h-24 w-auto object-contain sm:h-28" />
           <p className="mt-4 max-w-sm text-base leading-relaxed text-cream/80">
             Homemade North Indian tiffin and meals from Church Street, Bengaluru. Good food for everyday hunger and bigger gatherings.
           </p>
@@ -61,8 +63,8 @@ export function Footer() {
               </a>
             </p>
             <p>
-              <a href={`mailto:${EMAIL}`} className="wrap-anywhere hover:text-haldi">
-                {EMAIL}
+              <a href={`mailto:${EMAIL}`} className="hover:text-haldi">
+                <EmailText email={EMAIL} />
               </a>
             </p>
           </address>
@@ -79,9 +81,9 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 pt-5 pb-24 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:px-8 md:pb-20">
-          <p className="text-sm text-cream/60">© {new Date().getFullYear()} All rights reserved.</p>
+          <p className="text-center text-sm text-cream/60 md:text-left">© {new Date().getFullYear()} All rights reserved.</p>
           <p className="text-center text-lg font-extrabold text-cream">Dabba Desi</p>
-          <p className="text-right text-sm text-cream/60">
+          <p className="text-center text-sm text-cream/60 md:text-right">
             Designed and Maintained by{" "}
             <a href="https://webnxt.co/" target="_blank" rel="noopener noreferrer" className="font-semibold text-haldi hover:text-white">
               WebNxt

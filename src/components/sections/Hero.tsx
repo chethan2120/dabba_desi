@@ -1,12 +1,10 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { heroImage, heroStackImage } from "@/lib/media";
+import { LOGO_SRC, heroImage } from "@/lib/media";
 import { whatsAppUrl } from "@/lib/site";
 import { buttonVariants } from "@/components/ui/button";
 import { FoodImage } from "@/components/ui/food-image";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
-
-const logoSrc = `${import.meta.env.BASE_URL}images/brand/dabba-desi-primary.png`;
 
 const floaters = [
   { className: "left-[4%] top-24 h-3 w-3 bg-tomato", delay: 0 },
@@ -42,7 +40,7 @@ export function Hero({ playTypewriter }: { playTypewriter: boolean }) {
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-4 py-6 md:px-8 lg:grid-cols-2 lg:gap-12 lg:py-8">
         <div className="flex min-w-0 flex-col items-start">
           <motion.img
-            src={logoSrc}
+            src={LOGO_SRC}
             alt="Dabba Desi"
             width={863}
             height={564}
@@ -111,9 +109,6 @@ export function Hero({ playTypewriter }: { playTypewriter: boolean }) {
                   />
                 ))}
               </div>
-            </div>
-            <div className="absolute bottom-3 left-3 w-24 overflow-hidden rounded-2xl border-4 border-white shadow-xl sm:w-32">
-              <FoodImage src={heroStackImage.src} alt={heroStackImage.alt} className="aspect-square w-full object-cover" />
             </div>
             <div className="absolute -top-4 right-4 rotate-6 rounded-2xl border-2 border-charcoal bg-haldi px-3 py-2 text-sm font-extrabold text-charcoal shadow-[0_4px_0_#211C19]">
               Hot dabba

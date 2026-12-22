@@ -14,7 +14,7 @@ const notes = [
   {
     mark: "🚫",
     title: "No Hidden Costs",
-    body: "Free delivery always included. No extra charges. What you see is what you pay.",
+    body: "Menu prices are plus 5% GST and ₹15 packaging per meal. Delivery fee as per actuals.",
   },
 ];
 

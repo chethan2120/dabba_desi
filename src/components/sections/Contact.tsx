@@ -12,6 +12,7 @@ import {
 } from "@/lib/site";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/icons";
+import { EmailText } from "@/components/ui/email-text";
 import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 
@@ -78,9 +79,9 @@ export function Contact() {
               <p className="text-3xl leading-none font-extrabold tracking-normal text-haldi">Dabba Desi</p>
               <p className="mt-2 text-cream/80">{LOCATION_LINE}</p>
               <p className="mt-4 text-lg">{ADDRESS_LINE}</p>
-              <p className="mt-2">
-                <a href={`mailto:${EMAIL}`} className="wrap-anywhere text-cream/80 hover:text-haldi">
-                  {EMAIL}
+              <p className="mt-1">
+                <a href={`mailto:${EMAIL}`} className="inline-block py-2 text-cream/80 hover:text-haldi">
+                  <EmailText email={EMAIL} />
                 </a>
               </p>
               <div className="mt-6 flex flex-col gap-3">

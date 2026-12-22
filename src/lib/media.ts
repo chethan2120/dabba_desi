@@ -7,16 +7,14 @@ function asset(path: string) {
   return `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 }
 
+/** Main Dabba Desi logo. Lossless WebP: the same pixels as the PNG at two thirds of the size. */
+export const LOGO_SRC = asset("/images/brand/dabba-desi-primary.webp");
+
 export const FALLBACK_IMAGE = asset("/images/food/AAD00844.jpg");
 
 export const heroImage: FoodShot = {
   src: asset("/images/food/AAD00844.jpg"),
   alt: "Dabba Desi tiffin with dal, jeera rice, layered paratha, papad, pickle and salad",
-};
-
-export const heroStackImage: FoodShot = {
-  src: asset("/images/food/AAD00810.jpg"),
-  alt: "Dabba Desi tiffin with dal, jeera rice, fried dumplings, papad and salad",
 };
 
 export const aboutImage: FoodShot = {

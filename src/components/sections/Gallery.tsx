@@ -28,6 +28,10 @@ export function Gallery() {
   const [videoCopies, setVideoCopies] = useState(videoCopiesForScreen);
   const videoReel = Array.from({ length: videoCopies }, () => foodVideos).flat();
   const closeButton = useRef<HTMLButtonElement>(null);
+  const videoStrip = useRef<HTMLDivElement>(null);
+  // The strip's videos only download once the gallery is close, and only play while on screen.
+  const [stripNear, setStripNear] = useState(false);
+  const [stripVisible, setStripVisible] = useState(false);
   const isOpen = active !== null;
 
   useScrollLock(isOpen);
@@ -49,7 +53,33 @@ export function Gallery() {
   }, [isOpen]);
 
   useEffect(() => {
-    const videos = Array.from(document.querySelectorAll<HTMLVideoElement>("#gallery video"));
+    const strip = videoStrip.current;
+    if (!strip) return;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setStripNear(true);
+          near.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+    const visible = new IntersectionObserver(([entry]) => setStripVisible(entry.isIntersecting));
+    near.observe(strip);
+    visible.observe(strip);
+    return () => {
+      near.disconnect();
+      visible.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!stripNear) return;
+    const videos = Array.from(videoStrip.current?.querySelectorAll("video") ?? []);
+    if (!stripVisible) {
+      videos.forEach((video) => video.pause());
+      return;
+    }
     const playAll = () => {
       videos.forEach((video) => {
         video.muted = true;
@@ -59,7 +89,7 @@ export function Gallery() {
     playAll();
     videos.forEach((video) => video.addEventListener("loadeddata", playAll));
     return () => videos.forEach((video) => video.removeEventListener("loadeddata", playAll));
-  }, [videoCopies]);
+  }, [videoCopies, stripNear, stripVisible]);
 
   useEffect(() => {
     if (!active) return;
@@ -112,7 +142,7 @@ export function Gallery() {
 
       </div>
 
-      <div className="mt-10 overflow-hidden">
+      <div className="mt-10 overflow-hidden motion-reduce:overflow-x-auto">
         <div className="reel-track reel-right px-4">
           {imageReel.map((image, index) => (
             <button
@@ -130,7 +160,7 @@ export function Gallery() {
       <div className="mx-auto mt-8 max-w-7xl px-4 md:px-8">
         <h3 className="font-display text-3xl font-extrabold">Films from the kitchen</h3>
       </div>
-      <div className="mt-5 overflow-hidden">
+      <div ref={videoStrip} className="mt-5 overflow-hidden motion-reduce:overflow-x-auto">
         <div className="reel-track reel-left px-4" style={{ "--loop-copies": videoCopies } as React.CSSProperties}>
           {videoReel.map((video, index) => (
             <button
@@ -141,16 +171,14 @@ export function Gallery() {
             >
               <video
                 className="aspect-[4/3] w-full object-cover"
-                autoPlay
+                src={stripNear ? video.src : undefined}
                 muted
                 loop
                 playsInline
-                preload="auto"
+                preload={stripNear ? "auto" : "none"}
                 poster={video.poster}
                 aria-label={video.alt}
-              >
-                <source src={video.src} type="video/mp4" />
-              </video>
+              />
               <span className="absolute right-3 bottom-3 left-3 text-left text-lg font-semibold text-white drop-shadow">
                 {video.title}
               </span>

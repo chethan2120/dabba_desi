@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV_LINKS, whatsAppUrl } from "@/lib/site";
+import { LOGO_SRC } from "@/lib/media";
 import { buttonVariants } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
@@ -46,7 +47,7 @@ export function Navbar() {
       <div className="border-b border-charcoal/10 bg-cream/90 backdrop-blur-md">
         <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-3 px-4 md:px-8">
           <a href="#home" className="flex shrink-0 items-center" onClick={close}>
-            <img src={`${import.meta.env.BASE_URL}images/brand/dabba-desi-primary.png`} alt="Dabba Desi" width={863} height={564} className="h-12 w-auto object-contain sm:h-14" />
+            <img src={LOGO_SRC} alt="Dabba Desi" width={863} height={564} className="h-12 w-auto object-contain sm:h-14" />
           </a>
 
           <nav className="hidden min-w-0 items-center gap-3 xl:gap-5 lg:flex" aria-label="Primary">

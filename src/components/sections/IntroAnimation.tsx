@@ -1,8 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useScrollLock } from "@/lib/use-scroll-lock";
-
-const logoSrc = `${import.meta.env.BASE_URL}images/brand/dabba-desi-primary.png`;
+import { LOGO_SRC } from "@/lib/media";
 
 type IntroAnimationProps = {
   onDone: () => void;
@@ -116,7 +115,7 @@ export function IntroAnimation({ onDone }: IntroAnimationProps) {
             aria-hidden
           />
           <motion.img
-            src={logoSrc}
+            src={LOGO_SRC}
             alt="Dabba Desi"
             width={863}
             height={564}
