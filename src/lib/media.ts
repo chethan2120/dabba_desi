@@ -9,6 +9,8 @@ function asset(path: string) {
 
 /** Main Dabba Desi logo. Lossless WebP: the same pixels as the PNG at two thirds of the size. */
 export const LOGO_SRC = asset("/images/brand/dabba-desi-primary.webp");
+// Church Street map picture (OpenStreetMap), shown on phones and tablets.
+export const MAP_IMAGE_SRC = asset("/images/map/church-street.webp");
 
 export const FALLBACK_IMAGE = asset("/images/food/AAD00844.jpg");
 

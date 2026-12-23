@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import {
   ADDRESS_LINE,
   EMAIL,
@@ -14,6 +14,8 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { EmailText } from "@/components/ui/email-text";
 import { Reveal } from "@/components/motion/Reveal";
+import { MAP_IMAGE_SRC } from "@/lib/media";
+import { useMediaQuery } from "@/lib/use-media-query";
 import { cn } from "@/lib/utils";
 
 const enquiryOptions = [
@@ -35,6 +37,9 @@ export function Contact() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [readyLink, setReadyLink] = useState("");
+  // The live Google map is heavy and draws at the wrong size in phone previews,
+  // so phones and tablets get a map picture that opens Google Maps instead.
+  const liveMap = useMediaQuery("(min-width: 1024px)");
 
   useEffect(() => {
     const onEnquiry = (event: Event) => {
@@ -121,14 +126,47 @@ export function Contact() {
                   Bulk order enquiry
                 </button>
               </div>
-              <div className="mt-6 overflow-hidden rounded-3xl border border-white/10">
-                <iframe
-                  title={`Dabba Desi on Google Maps — ${ADDRESS_LINE}`}
-                  src={MAPS_EMBED}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="h-64 w-full border-0"
-                />
+              <div className="relative mt-6 h-64 overflow-hidden rounded-3xl border border-white/10 bg-[#f2efe9]">
+                {liveMap ? (
+                  <iframe
+                    title={`Dabba Desi on Google Maps — ${ADDRESS_LINE}`}
+                    src={MAPS_EMBED}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="h-full w-full border-0"
+                  />
+                ) : (
+                  <>
+                    <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="block h-full w-full">
+                      <img
+                        src={MAP_IMAGE_SRC}
+                        alt={`Map of Church Street, Bengaluru, with a pin on ${ADDRESS_LINE}. Opens Google Maps.`}
+                        width={1200}
+                        height={360}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-none object-center"
+                      />
+                      <span className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-full flex-col items-center">
+                        <span className="mb-1 rounded-full bg-white px-3 py-1 text-xs font-bold whitespace-nowrap text-charcoal shadow">
+                          Queens, 52 Church Street
+                        </span>
+                        <MapPin className="h-9 w-9 fill-tomato text-white drop-shadow" aria-hidden />
+                      </span>
+                      <span className="absolute top-3 left-3 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-charcoal shadow">
+                        Tap to open in Google Maps
+                      </span>
+                    </a>
+                    <a
+                      href="https://www.openstreetmap.org/copyright"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="absolute right-0 bottom-0 rounded-tl-lg bg-white/85 px-2 py-0.5 text-[11px] text-charcoal"
+                    >
+                      © OpenStreetMap contributors
+                    </a>
+                  </>
+                )}
               </div>
               <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm text-haldi underline">
                 Open this address in Google Maps

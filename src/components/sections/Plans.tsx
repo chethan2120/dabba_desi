@@ -15,7 +15,7 @@ type Plan = {
   popular: boolean;
 };
 
-// Monthly plans, as confirmed by Dabba Desi on WhatsApp.
+// Monthly plans, as confirmed by Dabba Desi on WhatsApp. Prices exclude GST.
 const plans: Plan[] = [
   {
     name: "Lunch or Dinner Plan",
@@ -24,7 +24,7 @@ const plans: Plan[] = [
     period: "per month (Mon–Fri)",
     features: ["Your choice of lunch or dinner", "Daily regular thali", "Friday special thali", "Delivery fee as per actuals"],
     cta: "Order Now",
-    enquiry: "I'd like to subscribe to the Lunch or Dinner Plan (₹3,250 per month, Mon–Fri).",
+    enquiry: "I'd like to subscribe to the Lunch or Dinner Plan (₹3,250 + GST per month, Mon–Fri).",
     popular: false,
   },
   {
@@ -34,7 +34,7 @@ const plans: Plan[] = [
     period: "per month (Mon–Fri)",
     features: ["Full day: lunch and dinner", "Daily regular thali", "Friday special thalis", "Delivery fee as per actuals"],
     cta: "Order Now",
-    enquiry: "I'd like to subscribe to the Full Day Plan, lunch and dinner (₹6,000 per month, Mon–Fri).",
+    enquiry: "I'd like to subscribe to the Full Day Plan, lunch and dinner (₹6,000 + GST per month, Mon–Fri).",
     popular: true,
   },
 ];
@@ -59,6 +59,9 @@ export function Plans() {
             </Reveal>
           ))}
         </div>
+        <p className="mx-auto mt-6 max-w-4xl text-center text-sm font-medium text-charcoal/70">
+          Plan prices are exclusive of GST. Delivery fee as per actuals.
+        </p>
       </div>
     </section>
   );
@@ -99,6 +102,9 @@ function PlanCard({ plan }: { plan: Plan }) {
       <div className="mt-5">
         <p className={cn("text-5xl leading-[1.05] font-extrabold tracking-[-0.02em]", plan.popular ? "text-haldi" : "text-tomato")}>
           {plan.price}
+          <span className={cn("ml-2 align-middle text-lg font-bold tracking-normal", plan.popular ? "text-cream/80" : "text-charcoal/70")}>
+            + GST
+          </span>
         </p>
         <p className={cn("mt-2 font-semibold", plan.popular ? "text-cream/80" : "text-charcoal/70")}>{plan.period}</p>
       </div>
